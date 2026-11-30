@@ -158,9 +158,34 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
 .ledger-cols ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
 .ledger-cols ul b{color:var(--ink)}
 .aa-box{background:var(--teal);color:#fff;border-radius:10px;padding:12px 14px;font-weight:900;text-align:center;margin-top:16px;font-size:17px}
+body.locked{overflow:hidden}
+body.locked .wrap{visibility:hidden}
+.gate{position:fixed;inset:0;z-index:999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 24px 22px;max-width:360px;width:100%;text-align:center}
+.gate-card h2{font-size:22px;margin:12px 0 6px}
+.gate-card p{color:var(--muted);font-size:14px;margin:0 0 18px}
+.gate-form{display:flex;gap:8px}
+.gate-form input{flex:1;min-width:0;padding:10px 12px;font-size:18px;letter-spacing:4px;text-align:center;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.gate-form input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.gate-err{color:var(--red);font-size:13px;min-height:20px;margin:10px 0 0 !important;font-weight:700}
+.gate-card.shake{animation:gshake .35s}
+@keyframes gshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion: reduce){.gate-card.shake{animation:none}}
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card" id="gateCard">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="var(--teal)" stroke="none"/></svg>
+    <h2 id="gateTitle">这份攻略上了锁</h2>
+    <p>输入密码后查看 12 月旅行攻略</p>
+    <form class="gate-form" id="gateForm">
+      <input type="password" id="gatePw" inputmode="numeric" autocomplete="off" placeholder="密码" aria-label="密码">
+      <button class="btn" type="submit">进入</button>
+    </form>
+    <p class="gate-err" id="gateErr" role="alert"></p>
+  </div>
+</div>
 <div class="wrap">
 
 <header class="hero">
@@ -892,6 +917,44 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
       {coords:C(dc,[1,8,9,10,11]),color:DAY.blue},
       {coords:C(dc,[1,12,13,14,1]),color:DAY.rose}
     ]});
+})();
+</script>
+<script>
+(function(){
+  var gate=document.getElementById("gate");
+  var form=document.getElementById("gateForm");
+  var input=document.getElementById("gatePw");
+  var err=document.getElementById("gateErr");
+  var card=document.getElementById("gateCard");
+  if(!gate||!form||!input) return;
+  var HASH="575e77eac78daa5ef712091c43fa230252f2eb44372ed680ca367b5170572cd0";
+  function unlock(){
+    gate.style.display="none";
+    document.body.classList.remove("locked");
+  }
+  function reject(){
+    err.textContent="密码不对，再试一次";
+    input.value="";
+    input.focus();
+    card.classList.remove("shake");
+    void card.offsetWidth;
+    card.classList.add("shake");
+  }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=input.value.trim();
+    if(window.crypto && crypto.subtle && crypto.subtle.digest){
+      crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)).then(function(buf){
+        var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){
+          return ("0"+b.toString(16)).slice(-2);
+        }).join("");
+        if(hex===HASH){ unlock(); }else{ reject(); }
+      },reject);
+    }else{
+      reject();
+    }
+  });
+  input.focus();
 })();
 </script>
 </body>
