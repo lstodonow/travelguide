@@ -151,6 +151,13 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
 .dayplan li{color:var(--muted)}
 .dayplan li b{color:var(--ink)}
 .dayplan li .tod{display:inline-block;min-width:40px;color:var(--teal);font-weight:900}
+.ledger-cols{display:grid;gap:16px;margin-top:12px}
+@media(min-width:700px){.ledger-cols{grid-template-columns:1fr 1fr}}
+.ledger-cols h3{margin:0 0 6px;font-size:16px}
+.ledger-cols h3 b{color:var(--teal)}
+.ledger-cols ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.ledger-cols ul b{color:var(--ink)}
+.aa-box{background:var(--teal);color:#fff;border-radius:10px;padding:12px 14px;font-weight:900;text-align:center;margin-top:16px;font-size:17px}
 </style>
 </head>
 <body>
@@ -158,7 +165,7 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
 
 <header class="hero">
   <h1>12 月东海岸之旅 · 旅行攻略</h1>
-  <p class="sub">2026 年 12 月 15 日 — 12 月 30 日 · 2 人同行 · 先在哥伦布安顿，再一路向东玩回来</p>
+  <p class="sub">2026 年 12 月 15 日 — 12 月 30 日 · 2 人同行</p>
   <div class="route-line" aria-label="路线">
     <span class="city">哥伦布 Columbus</span><span class="arr">→</span>
     <span class="city">匹兹堡 Pittsburgh · 2 晚</span><span class="arr">→</span>
@@ -169,12 +176,9 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
   </div>
   <div class="stats">
     <div class="stat"><b>16 天</b><span>12/15 出发 — 12/30 返回</span></div>
-    <div class="stat"><b>约 $287 /人</b><span>6 段交通 · 两人共约 $574（含返程大巴约 $114）· 车票钱两人已 A 好</span></div>
-    <div class="stat"><b>6 段交通已定</b><span>12/30 返程改夜班大巴：凌晨 1:50 出发，14:50 到哥伦布</span></div>
-    <div class="stat"><b>四城住宿全部已订</b><span>匹兹堡 Hotel Indigo、纽约山姆民宿、费城 Club Quarters、DC 诺曼底酒店都已订好</span></div>
-  </div>
-  <div class="note" style="margin-top:4px">
-    <b>发给朋友一起看：</b>点开这一页后，用页面上方（或右上角）的<b>分享按钮</b>，把链接通过微信 / 短信发给朋友，朋友点开链接就能看到同样的行程、地图和订票链接，不用注册。打开后往下滑就能看到全部内容：先是路线地图，接着是行程单、订票链接、酒店和车站地址。如果只看到标题、下面是空白，等几秒让页面加载完，或者关掉重新打开一次。
+    <div class="stat"><b>约 $287 /人</b><span>6 段交通 · 两人约 $574</span></div>
+    <div class="stat"><b>6 段交通已定</b><span>12/30 夜班大巴 1:50–14:50 回哥伦布</span></div>
+    <div class="stat"><b>四城住宿已订</b><span>匹兹堡 · 纽约 · 费城 · DC</span></div>
   </div>
 </header>
 
@@ -184,7 +188,7 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
   <a href="#play">🧭 每日游玩</a>
   <a href="#tickets">🎫 订票链接</a>
   <a href="#hotels">🏨 酒店</a>
-  <a href="#ledger">💰 记账单</a>
+  <a href="#ledger">💰 花费</a>
   <a href="#stations">🚉 车站速查</a>
   <a href="#tips">💡 实用提醒</a>
 </nav>
@@ -192,7 +196,7 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
 <!-- MAP -->
 <section id="map">
   <h2>行程地图</h2>
-  <p class="lead">5 个站点已经用虚线按顺序连好了：<b>深绿虚线</b>是去程（大巴 + 火车，一站一站往东），<b>橙色虚线</b>是 12/30 凌晨坐夜班大巴回哥伦布。每个点按类型分了颜色，旁边的标签也写明了是车站、酒店还是景点。点下方列表里的地点，地图会跟着定位；匹兹堡的 Hotel Indigo、纽约的山姆民宿（法拉盛）、费城的 Club Quarters 和 DC 的诺曼底酒店 The Normandy Hotel 都已订（State Plaza 已取消），四座城市的住处全部定下来了。每座城市内部怎么玩、按什么顺序走，下面的「每日游玩规划」里每座城市都有一张小地图，当天的景点同样用虚线连了起来。</p>
+  <p class="lead">深绿虚线是去程，橙色虚线是 12/30 夜班大巴返程。点下方列表可定位。</p>
   <div class="card">
     <div class="map-legend" aria-label="地图图例">
       <span><i class="dot" style="background:var(--blue)"></i>起点 · 住处</span>
@@ -237,7 +241,6 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
 <!-- ITINERARY -->
 <section id="itinerary">
   <h2>行程单 · 一天一天看</h2>
-  <p class="lead">状态会随预订进度更新：你定好哪一段、哪家酒店，告诉我，我直接改这一页。每天具体玩什么、按什么顺序走，看下面「每日游玩规划」。</p>
   <div class="timeline">
     <div class="day travel">
       <span class="date">12 月 15 日 · 周二</span> <span class="badge booked">机票已订</span>
@@ -252,57 +255,50 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
     <div class="day travel">
       <span class="date">12 月 20 日 · 周日</span> <span class="badge booked">已买</span>
       <h3>🚌 大巴 哥伦布 → 匹兹堡 · FlixBus 17:20–20:50</h3>
-      <p>票已买好：<b>2 人共 $69.97</b>（含 $3.99 手续费，约 $35/人）。晚上到匹兹堡，打车去住处。出发当天提前 15–20 分钟到 E Rich St 上车点，凭订单上车。</p>
+      <p><b>2 人 $69.97</b>。提前 15–20 分钟到 E Rich St 上车点。</p>
     </div>
     <div class="day">
       <span class="date">12 月 20 — 21 日 · 2 晚</span> <span class="badge booked">酒店已订</span>
       <h3>🏙 匹兹堡 Pittsburgh · 入住 Hotel Indigo</h3>
-      <p>住 2 晚，已订 <b>Hotel Indigo Pittsburgh East Liberty</b>，123 N Highland Ave（East Liberty），2 晚共 <b>¥1,196.40</b>，<b>XF 已付</b>（记账单里 AA）。酒店离联合车站约 3.8 英里，附近没有地铁；门口 <b>Penn Ave + Highland Ave</b> 公交站有 77 / 82 / 86 / 88 路到市中心 / 车站，约 25–28 分钟、$2.75，打车约 15–20 分钟。</p>
-      <p><b>12/22 赶早班车：</b>7:10 的火车，坐 <b>6:07 的 88 路</b>（6:32 到车站）最稳妥，或者提前约好打车。</p>
+      <p><b>Hotel Indigo</b>，123 N Highland Ave，2 晚 <b>¥1,196.40</b>，XF 已付。离车站 3.8 英里，打车 15–20 分钟；门口公交 77/82/86/88 路约 25 分钟。</p>
+      <p><b>12/22：</b>7:10 火车，坐 6:07 的 88 路或提前约车。</p>
     </div>
     <div class="day travel">
       <span class="date">12 月 22 日 · 周二</span> <span class="badge booked">已买</span>
       <h3>🚆 火车 匹兹堡 → 纽约 · Pennsylvanian 42 号，7:10–16:43</h3>
-      <p>匹兹堡联合车站 (PGH) → 纽约宾州车站 Moynihan (NYP)。<b>$70/人</b> Value 票，2 人 $140，<b>票已买好</b>。车程约 9.5 小时，带好吃的和充电宝，下午到纽约。</p>
-      <p><b>到站后先存行李，轻装逛：</b>16:43 到 Penn Station 后，先把行李存在车站附近，再去逛<b>时代广场、Bryant Park</b>；约 <b>21:00</b> 回来取行李，坐<b>地铁 7 号线</b>去法拉盛山姆民宿，约 <b>22:00</b> 到。</p>
-      <p><b>寄存选择：</b><b>LuggageHero</b> 约 $1.25/小时或 $5.90/天每件，Penn Station 附近的点在 <b>308 W 36th St</b>，出站步行约 4 分钟；<b>Bounce</b> 约 $5.50/件/天；<b>Amtrak</b> 在 Moynihan 站内也有寄存，约 $20/件/天。两个人两个箱子存一晚上约 <b>$10–16</b>。</p>
-      <p><b>提醒：</b>提前跟山姆民宿房东确认<b>最晚入住时间</b>，别 22:00 到了进不了门。</p>
+      <p>PGH → NYP，<b>$70/人</b>，2 人 $140，已买。车程约 9.5 小时。</p>
+      <p>16:43 到站先在附近存行李（LuggageHero 308 W 36th St，约 $6/件/天），逛时代广场、Bryant Park，21:00 取行李坐 7 号线去法拉盛，约 22:00 到。提前跟房东确认最晚入住。</p>
     </div>
     <div class="day">
       <span class="date">12 月 22 — 25 日 · 4 晚</span> <span class="badge booked">住宿已订</span>
       <h3>🗽 纽约 New York · 入住山姆民宿（法拉盛）</h3>
-      <p>住 4 晚，已订 <b>山姆民宿</b>，位于 <b>Queens 法拉盛 Flushing</b>（Main St 一带，精确地址待确认）。</p>
-      <p><b>提示：</b>法拉盛离曼哈顿景点较远，每天往返曼哈顿约 <b>40–50 分钟</b>，出门时间要留足。</p>
-      <p><b>想去：The FRIENDS™ Experience</b>（130 E 23rd St）——推荐 <b>12 月 23 日</b>去，10:00–19:00，票好买；标准票 $65/人，游览约 60–90 分钟。12/24 只开到 15:00、12/25 圣诞节 12:00–17:00 且卖得快，12/22 周二闭馆。免费平替：去 90 Bedford St 看老友记公寓楼外观拍照。</p>
+      <p><b>山姆民宿</b>，法拉盛 Flushing（精确地址待确认）。往返曼哈顿约 40–50 分钟。</p>
+      <p><b>FRIENDS™ Experience</b>（130 E 23rd St）：推荐 12/23，标准票 $65/人。12/22 闭馆。</p>
     </div>
     <div class="day travel">
       <span class="date">12 月 26 日 · 周六</span> <span class="badge booked">已买</span>
       <h3>🚆 火车 纽约 → 费城 · Keystone 661 号，7:00–8:25</h3>
-      <p>纽约宾州车站 (NYP) → 费城 30 街车站 (PHL)。<b>$15/人</b> Value 票，2 人 $30，<b>票已买好</b>。早上出发，8:25 就到费城，放下行李就能玩一整天。</p>
-      <p><b>出发提醒：</b>早上约 <b>5:15</b> 从法拉盛出发，坐 <b>7 号线</b> 去 Penn Station，赶 7:00 的火车（7 号线 24 小时运营，夜里约 20 分钟一班）。</p>
+      <p>NYP → PHL，<b>$15/人</b>，2 人 $30，已买。5:15 从法拉盛坐 7 号线出发。</p>
     </div>
     <div class="day">
       <span class="date">12 月 26 日 · 1 晚</span> <span class="badge booked">酒店已订</span>
       <h3>🔔 费城 Philadelphia · 入住 Club Quarters</h3>
-      <p>只住 1 晚，第二天 6:46 就要坐火车。已订 <b>Club Quarters Hotel Rittenhouse Square</b>，1628 Chestnut St，<b>4 星级</b>酒店，评分 <b>4.0</b>（2,850 条评价），约 <b>$104/晚</b>（11 月 26 日 Expedia 查价），<b>免费取消</b>；离 30 街车站约 0.8 英里。</p>
+      <p><b>Club Quarters</b>，1628 Chestnut St，约 $104/晚，免费取消，离车站 0.8 英里。</p>
     </div>
     <div class="day travel">
       <span class="date">12 月 27 日 · 周日</span> <span class="badge booked">已买</span>
       <h3>🚆 火车 费城 → 华盛顿 DC · Northeast Regional 117 号，6:46–8:43</h3>
-      <p>费城 30 街车站 (PHL) → 华盛顿联合车站 (WAS)。<b>$10/人</b> Value 票，2 人 $20——全程最便宜的一段，<b>票已买好</b>。早班车，前一晚早点睡。</p>
+      <p>PHL → WAS，<b>$10/人</b>，2 人 $20，已买。</p>
     </div>
     <div class="day">
       <span class="date">12 月 27 — 28 日 · 2 晚</span> <span class="badge booked">酒店已订</span>
       <h3>🏛 华盛顿 DC · 入住诺曼底酒店 The Normandy Hotel</h3>
-      <p>住 2 晚（12/27 入住，12/29 退房），已订 <b>诺曼底酒店 The Normandy Hotel</b>，2118 Wyoming Ave NW, Kalorama / Dupont Circle。总价 <b>¥1,094.37</b>（人民币，2 晚，<b>含早餐</b>），评分 <b>9.0</b>（Expedia，1,005 条评价）。原来订的 <b>State Plaza Hotel 已取消</b>。12 月 27 日早上 8:43 到联合车站后可先到店<b>寄存行李</b>，再去逛博物馆。</p>
-      <p><b>第 3 晚（12/29）不住酒店：</b>29 日白天行程照常，晚上直接去联合车站坐夜班大巴回哥伦布（见下面 12/30 那条）。</p>
+      <p><b>诺曼底酒店</b>，2118 Wyoming Ave NW，2 晚 <b>¥1,094.37</b> 含早餐。到站后先寄存行李。12/29 不住，晚上去坐夜班大巴。</p>
     </div>
     <div class="day travel">
       <span class="date">12 月 30 日 · 周三</span> <span class="badge info">夜班大巴 · 返程方案已定</span>
       <h3>🚌 夜班大巴 DC → 哥伦布 · 凌晨 1:50 出发，14:50 到达</h3>
-      <p>12 月 30 日凌晨 <b>1:50</b> 从<b>华盛顿联合车站 Union Station</b> 坐大巴出发（Greyhound / FlixBus 首班车 1:50），车程约 <b>13 小时</b>，中途换乘，下午 <b>14:50</b> 到达 Columbus。票价约 <b>$114</b>（车票钱两人已单独 A 好，见记账单）。</p>
-      <p>原来考虑的 7:00 美航 <b>AA4393 航班</b>和<b>租车自驾</b>方案都不再采用。</p>
-      <p><b>提醒：</b>12 月 29 日晚到凌晨<b>没有酒店</b>，行李随身；提前到 Union Station 等候，深夜 <b>23:00 后走 H Street 入口</b>进站。</p>
+      <p>1:50 从联合车站出发，约 13 小时，14:50 到哥伦布，约 $114。29 日晚无酒店，行李随身，23:00 后走 H Street 入口。</p>
     </div>
   </div>
 </section>
@@ -310,7 +306,7 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
 <!-- DAILY PLAY PLANS -->
 <section id="play">
   <h2>每日游玩规划 · 每座城市怎么玩</h2>
-  <p class="lead">每座城市一张小地图：<b>虚线就是当天的游览路线</b>，按编号顺序走，从车站 / 酒店出发、回酒店收尾；点的颜色按天分，图例里写明了。必玩的都排进去了。这版是按圣诞周的实际开放情况排的：纽约圣诞节当天大博物馆和自由女神像都关门，所以 12/25 只排户外和全年开放的；DC 国会大厦周日不开放，导览挪到了 12/28。<b>需要提前订的</b>：老友记体验馆、Top of the Rock、自由女神船票、国会大厦导览、航空航天博物馆和非裔美国人历史文化博物馆的免费定时票——建议现在就订；费城独立厅 12/26 不用订票（见费城一节）；各场馆圣诞周的开放时间出发前一晚再对着官网确认一次。</p>
+  <p class="lead">虚线是当天路线，按编号走。需提前订：老友记体验馆、Top of the Rock、自由女神船票、国会导览、航空航天博物馆、非裔博物馆定时票。开放时间出发前再查官网。</p>
 
   <div class="city-head"><h3>匹兹堡 Pittsburgh</h3><span>12/20 晚到 · 12/21 一整天 · 住 2 晚（已订：Hotel Indigo · East Liberty）</span></div>
   <div class="card">
@@ -535,7 +531,7 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
 <!-- TICKETS -->
 <section id="tickets">
   <h2>订票链接 · 全部车票一览</h2>
-  <p class="lead">去程和中间四段都已经买好了（12/15 机票、12/20 大巴、三段火车），12/30 返程已定为<b>夜班大巴</b>：凌晨 1:50 从华盛顿联合车站出发，下午 14:50 到哥伦布，约 $114。车票钱两人已经 A 好了（晓斐 Zelle 转 $125 结清，见记账单）。原来的 AA4393 航班和租车方案不再采用。下面的链接留着查订单用。</p>
+  <p class="lead">前五段已买，12/30 返程为夜班大巴。车票已 A 好（晓斐 Zelle $125）。</p>
   <div class="card" style="padding:6px 16px;overflow-x:auto">
     <table>
       <thead><tr><th>日期</th><th>路段</th><th>班次 / 时间</th><th>单价</th><th>总价</th><th></th></tr></thead>
@@ -548,18 +544,18 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
         <tr><td>12/30</td><td>夜班大巴 华盛顿 WAS → 哥伦布</td><td>Greyhound / FlixBus · 1:50–14:50 · 约 13 小时，中途换乘</td><td class="price">约 $114</td><td>约 $114</td><td><span class="badge info">返程方案已定</span></td></tr>
       </tbody>
     </table>
-    <p style="font-size:13px;color:var(--muted)">* 前五段均已购买：大巴 2 人价 $69.97 含 $3.99 手续费（约 $35/人），12/15 机票约 $100/人。12/30 返程改坐夜班大巴，约 $114。车票钱两人已经 A 好了，不再计入记账单结算。</p>
+    <p style="font-size:13px;color:var(--muted)">车票已 A 好，不计入花费结算。</p>
   </div>
 
   <h3 style="margin:22px 0 10px;font-size:19px">完整订票链接（按行程顺序）</h3>
   <div class="stack">
     <div class="card">
       <div class="hotel-head"><div><span class="badge booked">12月20日 · 大巴 · 已买</span><h3 style="margin:6px 0 2px">🚌 FlixBus · Columbus → Pittsburgh</h3><p style="margin:0;color:var(--muted);font-size:14px">Columbus (E Rich St) → Pittsburgh Intermodal Station · <b style="color:var(--ink)">17:20–20:50</b> · 2人 <b style="color:var(--ink)">$69.97</b></p></div><span class="price-big" style="color:var(--teal)">$69.97 / 2人</span></div>
-      <p style="font-size:14px;color:var(--muted);margin:8px 0 0">票已买好。出发当天提前 15–20 分钟到 E Rich St 上车点，凭订单 / 二维码上车；用 FlixBus App 可以看车辆实时位置。</p>
+      <p style="font-size:14px;color:var(--muted);margin:8px 0 0">提前 15–20 分钟到 E Rich St，凭订单上车。</p>
     </div>
 
     <div class="card">
-      <div class="hotel-head"><div><span class="badge booked">Amtrak 火车 · 三段都已买</span><h3 style="margin:6px 0 2px">🚆 Amtrak 火车票（三段已买好）</h3><p style="margin:0;color:var(--muted);font-size:14px">三段火车票都已买好，都是 <b style="color:var(--ink)">Coach · VALUE</b> 票（不能改、不能退）。下面是三段的车次和时间，出发当天凭订单乘车；官网入口留着查订单用。</p></div></div>
+      <div class="hotel-head"><div><span class="badge booked">Amtrak 火车 · 三段都已买</span><h3 style="margin:6px 0 2px">🚆 Amtrak 火车票（三段已买好）</h3><p style="margin:0;color:var(--muted);font-size:14px">均为 Value 票，不能改退。凭订单乘车。</p></div></div>
       <div style="margin-top:10px"><a class="btn" href="https://www.amtrak.com/home" target="_blank" rel="noopener">打开 Amtrak 官网（查订单）→</a></div>
       <div style="display:grid;gap:10px;margin-top:14px">
         <div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px">
@@ -578,8 +574,8 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
     </div>
 
     <div class="card">
-      <div class="hotel-head"><div><span class="badge info">12月30日 · 返程夜班大巴 · 方案已定</span><h3 style="margin:6px 0 2px">🚌 Washington Union Station → Columbus</h3><p style="margin:0;color:var(--muted);font-size:14px">凌晨 <b style="color:var(--ink)">1:50</b> 从华盛顿联合车站出发（Greyhound / FlixBus 首班车），约 13 小时、中途换乘，下午 <b style="color:var(--ink)">14:50</b> 到达 Columbus。原来考虑的 7:00 美航 <b style="color:var(--ink)">AA4393</b> 航班（$172.40/人）和<b style="color:var(--ink)">租车自驾</b>方案都<b style="color:var(--ink)">不再采用</b>。</p></div><span class="price-big">约 $114</span></div>
-      <p style="font-size:14px;color:var(--muted);margin:8px 0 0"><b style="color:var(--ink)">提醒：</b>12 月 29 日晚到凌晨没有酒店，行李随身；提前到 Union Station 等候，深夜 23:00 后走 H Street 入口进站。票价约 $114，车票钱两人已单独 A 好。</p>
+      <div class="hotel-head"><div><span class="badge info">12月30日 · 返程夜班大巴 · 方案已定</span><h3 style="margin:6px 0 2px">🚌 Washington Union Station → Columbus</h3><p style="margin:0;color:var(--muted);font-size:14px">1:50 出发，约 13 小时，14:50 到。</p></div><span class="price-big">约 $114</span></div>
+      <p style="font-size:14px;color:var(--muted);margin:8px 0 0">29 日晚无酒店，23:00 后走 H Street 入口。</p>
     </div>
   </div>
 
@@ -589,17 +585,11 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
     <div><span>6 段交通 · 两人合计</span><b>约 $573.97</b></div>
     <div><span>12/30 返程夜班大巴</span><b>约 $114</b></div>
   </div>
-  <div style="height:12px"></div>
-  <details>
-    <summary>Value 票和 Flex 票差在哪？</summary>
-    <p style="font-size:14px;color:var(--muted)">上面全是 Amtrak 的 <b>Value 票</b>：最便宜，但<b>不能改、不能退</b>。想留退路可选 Flex：匹兹堡→纽约 $78、纽约→费城 $17、费城→DC $11（均为每人）。行程已经定死的话，Value 就够了。</p>
-  </details>
 </section>
 
 <!-- HOTELS -->
 <section id="hotels">
   <h2>🏨 酒店 · 四座城市全部已订</h2>
-  <p class="lead">匹兹堡已订 Hotel Indigo（East Liberty），纽约已订山姆民宿（法拉盛），费城已订 Club Quarters Hotel Rittenhouse Square，华盛顿 DC 已订诺曼底酒店 The Normandy Hotel（原订的 State Plaza 已取消）。四座城市的住处都定下来了。</p>
 
   <h3 style="margin:18px 0 10px">匹兹堡 · 12 月 20 — 21 日 2 晚 · 已订</h3>
   <div class="stack two">
@@ -607,11 +597,8 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
       <div class="hotel-head"><h3>Hotel Indigo Pittsburgh East Liberty</h3><span class="price-big">¥1,196.40 /2晚</span></div>
       <span class="badge booked">已订</span> <span class="badge info">酒店 · East Liberty</span>
       <ul>
-        <li><b>123 N Highland Ave, Pittsburgh, PA 15206</b> · East Liberty</li>
-        <li><b>12 月 20–21 日共 2 晚</b>（12/20 入住，12/22 退房）· 2 晚共 <b>¥1,196.40</b> · <b>XF 已付</b>，记账单里 AA</li>
-        <li>离联合车站约 <b>3.8 英里</b>：附近没有地铁（轻轨 T 不到 East Liberty），打车约 15–20 分钟（约 $13–26）</li>
-        <li>门口 <b>Penn Ave + Highland Ave</b> 公交站步行 2–3 分钟：<b>77 / 82 / 86 / 88 路</b>到市中心 / 联合车站约 25–28 分钟，$2.75</li>
-        <li><b>12/22 赶 7:10 火车：</b>6:07 的 88 路 6:32 到车站；12/20 晚 20:50 到站后可坐 20:54 的 86 路去酒店</li>
+        <li><b>123 N Highland Ave</b> · 12/20–21 共 2 晚 · <b>¥1,196.40</b> · XF 已付</li>
+        <li>离车站 3.8 英里，打车 15–20 分钟；门口公交 77/82/86/88 路约 25 分钟</li>
       </ul>
       <div class="actions"><a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=Hotel+Indigo+Pittsburgh+East+Liberty+123+N+Highland+Ave+Pittsburgh+PA" target="_blank" rel="noopener">在地图中打开 →</a></div>
     </div>
@@ -623,11 +610,8 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
       <div class="hotel-head"><h3>山姆民宿 Sam's Homestay</h3><span class="price-big">$70 /晚</span></div>
       <span class="badge booked">已订</span> <span class="badge info">民宿 · 法拉盛 Flushing, Queens</span>
       <ul>
-        <li><b>Queens 法拉盛 Flushing</b> · Main St 一带（精确地址待确认）</li>
-        <li><b>12 月 22–25 日共 4 晚</b>（12/22 入住，12/26 退房）</li>
-        <li><b>$70/晚（2 人）</b> · 4 晚共 <b>$280</b></li>
-        <li>从 Penn Station：<b>地铁 7 号线约 45 分钟</b>到 Flushing–Main St，或<b>打车约 30–40 分钟</b></li>
-        <li>法拉盛离曼哈顿景点较远，每天往返曼哈顿约 <b>40–50 分钟</b></li>
+        <li><b>法拉盛 Flushing</b>，Main St 一带（地址待确认）· 12/22–25 共 4 晚</li>
+        <li><b>$70/晚</b> · 4 晚 $280 · 7 号线约 45 分钟到 Penn Station</li>
       </ul>
       <div class="actions"><a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=Main+St+Flushing+Queens+NY" target="_blank" rel="noopener">在地图中打开（法拉盛 Main St）→</a></div>
     </div>
@@ -639,21 +623,9 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
       <div class="hotel-head"><h3>Club Quarters Hotel Rittenhouse Square</h3><span class="price-big">约 $104 /晚</span></div>
       <span class="badge booked">已订</span> <span class="badge info">4 星级酒店</span>
       <ul>
-        <li><b>评分 4.0</b>（2,850 条评价）</li>
-        <li><b>1628 Chestnut St, Philadelphia</b> · 离 30 街车站直线约 <b>0.8 英里</b>，走路约 20 分钟，打车几分钟</li>
-        <li><b>12 月 26–27 日住 1 晚</b> · 约 $104/晚（11 月 26 日 Expedia 查价）</li>
-        <li><b>免费取消</b> · 第二天赶 6:46 早班车，住市中心最稳妥</li>
+        <li><b>1628 Chestnut St</b> · 12/26 住 1 晚 · 约 $104 · 免费取消</li>
+        <li>离 30 街车站 0.8 英里</li>
       </ul>
-    </div>
-    <div class="card hotel">
-      <div class="hotel-head"><h3>Brandnew Studio · 大学城（Airbnb 整套）</h3><span class="price-big">$118 /晚</span></div>
-      <span class="badge info">民宿 · Superhost</span>
-      <ul>
-        <li><b>评分 4.87</b> · Superhost 房东</li>
-        <li>大学城 · 离 30 街车站约 <b>0.8 英里</b>，走路 15–18 分钟</li>
-        <li>价格为含清洁费+服务费、税前 · 比酒店贵 $14</li>
-      </ul>
-      <div class="actions"><a class="btn secondary" href="https://www.airbnb.com/rooms/45313274?adults=2&check_in=2026-12-26&check_out=2026-12-27" target="_blank" rel="noopener">看这间 Airbnb →</a></div>
     </div>
   </div>
 
@@ -663,68 +635,48 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
       <div class="hotel-head"><h3>诺曼底酒店 The Normandy Hotel</h3><span class="price-big">¥1,094.37 /2晚</span></div>
       <span class="badge booked">已订</span> <span class="badge info">酒店 · Kalorama / Dupont Circle</span>
       <ul>
-        <li><b>评分 9.0</b>（Expedia，1,005 条评价）</li>
-        <li><b>2118 Wyoming Ave NW, Washington, DC 20008</b> · Kalorama / Dupont Circle 一带</li>
-        <li><b>总价 ¥1,094.37</b>（人民币）· 12 月 27–28 日共 2 晚 · <b>含早餐</b></li>
-        <li>12/27 早上到店可先<b>寄存行李</b>；12/29 退房，当晚不续住，直接去联合车站坐夜班大巴</li>
+        <li><b>2118 Wyoming Ave NW</b> · 12/27–28 共 2 晚 · <b>¥1,094.37</b> 含早餐</li>
+        <li>12/29 退房，当晚坐夜班大巴</li>
       </ul>
       <div class="actions"><a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=The+Normandy+Hotel+2118+Wyoming+Ave+NW+Washington+DC" target="_blank" rel="noopener">在地图中打开 →</a></div>
     </div>
-    <div class="note">
-      <b>State Plaza Hotel —— 已取消。</b><br>
-      原订的 State Plaza Hotel（2117 E St NW，$258.80）已经取消，不再入住，DC 改住上面的诺曼底酒店。<br><br>
-      <b>四座城市的住处都已订好。</b><br>
-      匹兹堡住 Hotel Indigo（见本节最上方），纽约山姆民宿、费城 Club Quarters、DC 诺曼底酒店都已订，出发前对着这一节确认入住信息就行。
-    </div>
   </div>
-
-  <div style="height:12px"></div>
-  <div class="card">
-    <h3 style="margin:0 0 6px">住处 → 车站怎么走？</h3>
-    <p style="margin:0;font-size:14px;color:var(--muted)">你们的习惯是<b style="color:var(--ink)">不坐地铁、站间转移全打车</b>：近的走路 15–25 分钟，不想走就 Uber / Lyft 几分钟到站。全程约 8 趟打车，每车约 $97–161（每人约 $49–81）。DC 的诺曼底酒店在 Kalorama / Dupont Circle，从联合车站打车过去最省心；备选：费城有 SEPTA 可到 30 街车站。</p>
-  </div>
+  <p style="font-size:13px;color:var(--muted);margin:10px 0 0">State Plaza 已取消。站间转移以打车为主。</p>
 </section>
 
 <!-- LEDGER -->
 <section id="ledger">
-  <h2>💰 记账单 · 两人花费 AA 平分</h2>
-  <p class="lead">这一路两个人的共同花费都记在这里，旅行结束后 AA 平分、一人一半。<b>五笔车票钱两人已经 A 好了</b>——晓斐通过 <b>Zelle 转了 $125</b> 给 Lingsang，车票部分已结清，下表里标了「已 A 好」，不再计入结算；还没结的是四笔酒店/住宿。后续再花的会继续往里加。</p>
-  <div class="card" style="padding:6px 16px;overflow-x:auto">
-    <table>
-      <thead><tr><th>项目</th><th>付款人</th><th>金额</th><th>币种</th></tr></thead>
-      <tbody>
-        <tr><td>匹兹堡 Hotel Indigo 酒店（12/20–21，2 晚）</td><td>XF</td><td class="price">¥1,196.40</td><td>人民币 CNY</td></tr>
-        <tr><td>费城 Club Quarters 酒店（12/26，1 晚）</td><td>Lingsang</td><td class="price">¥586.60</td><td>人民币 CNY</td></tr>
-        <tr><td>华盛顿 DC 诺曼底酒店 The Normandy Hotel（2 晚）</td><td>Lingsang</td><td class="price">¥1,094.37</td><td>人民币 CNY</td></tr>
-        <tr><td>纽约山姆民宿押金</td><td>XF</td><td class="price">$50.00</td><td>美元 USD</td></tr>
-        <tr><td>12/20 FlixBus 大巴（哥伦布 → 匹兹堡，2 人）</td><td>Lingsang</td><td class="price">$69.97</td><td>美元 USD · 已 A 好</td></tr>
-        <tr><td>12/22 Amtrak 火车（匹兹堡 → 纽约，2 人）</td><td>Lingsang</td><td class="price">$140.00</td><td>美元 USD · 已 A 好</td></tr>
-        <tr><td>12/26 Amtrak 火车（纽约 → 费城，2 人）</td><td>Lingsang</td><td class="price">$30.00</td><td>美元 USD · 已 A 好</td></tr>
-        <tr><td>12/27 Amtrak 火车（费城 → 华盛顿，2 人）</td><td>Lingsang</td><td class="price">$20.00</td><td>美元 USD · 已 A 好</td></tr>
-        <tr><td>12/30 返程夜班大巴（华盛顿 → 哥伦布）</td><td>Lingsang</td><td class="price">约 $114.00</td><td>美元 USD · 已 A 好</td></tr>
-      </tbody>
-    </table>
+  <h2>💰 花费 · AA</h2>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px">
+      <b>总支出</b><b style="font-size:22px">约 ¥5,888</b>
+    </div>
+    <p style="margin:10px 0 0;font-size:14px;color:var(--muted)">酒店 <b style="color:var(--ink)">¥3,232</b> · 交通 <b style="color:var(--ink)">$373.97 ≈ ¥2,655</b> · 吃饭 <b style="color:var(--ink)">待加</b></p>
+    <div class="ledger-cols">
+      <div>
+        <h3>Lingsang 已付 <b>¥1,680.97</b></h3>
+        <ul>
+          <li>费城 Club Quarters — <b>¥586.60</b></li>
+          <li>DC 诺曼底酒店 — <b>¥1,094.37</b></li>
+        </ul>
+      </div>
+      <div>
+        <h3>晓斐 已付 <b>约 ¥1,551</b></h3>
+        <ul>
+          <li>匹兹堡 Hotel Indigo — <b>¥1,196.40</b></li>
+          <li>纽约山姆民宿押金 — <b>$50 ≈ ¥355</b></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">上面两人合计 ¥3,232 是待 AA 的酒店/住宿。交通 $373.97 已另行 A 好（晓斐 Zelle $125），不重复算。汇率按 7.1。</p>
+    <div class="aa-box">晓斐需 A 给 Lingsang 约 ¥65</div>
   </div>
-  <div style="height:12px"></div>
-  <div class="stats" style="margin:0">
-    <div class="stat"><b>¥1,680.97</b><span>Lingsang 已付 · 待 AA（费城 + DC 两笔酒店）</span></div>
-    <div class="stat"><b>约 ¥1,551</b><span>XF 已付 · 待 AA（匹兹堡 Hotel Indigo ¥1,196.40 + 纽约押金 $50 ≈ ¥355）</span></div>
-    <div class="stat"><b>约 ¥3,232</b><span>待 AA 合计（车票 $373.97 已 A 好，不计入）</span></div>
-    <div class="stat"><b>约 ¥1,616</b><span>人均（AA 一人一半）</span></div>
-  </div>
-  <div style="height:12px"></div>
-  <div class="totalbar">
-    <div><span>目前暂算 · AA 结算（只算未结的酒店部分）</span><b>XF 应补给 Lingsang 约 ¥65</b></div>
-    <div><span>折合约</span><b>约 $9</b></div>
-  </div>
-  <div style="height:12px"></div>
-  <div class="note"><b>结算说明：</b><b>车票部分已经结清</b>——五笔车票（大巴 + 三段火车 + 返程夜班大巴）两人一块付、已经 A 好，晓斐通过 <b>Zelle 转了 $125</b> 给 Lingsang，这部分不再计入结算。还没结的只有酒店/住宿四笔，按 <b>汇率 7.1</b> 折算：Lingsang 付了 ¥1,680.97（费城 + DC），XF 付了约 ¥1,551（匹兹堡 Hotel Indigo ¥1,196.40 + 纽约押金 $50），合计约 ¥3,232，人均约 ¥1,616，所以 <b>XF 再补约 ¥65 就平了</b>。最终结算时按两人约定的汇率再算；后续的花费（门票、吃饭、打车等）会继续记进这张表，结算金额也会跟着更新。</div>
 </section>
 
 <!-- STATIONS -->
 <section id="stations">
   <h2>车站速查 · 到时候直接点导航</h2>
-  <p class="lead">出发前至少提前 30 分钟到站；火车站代码在 Amtrak 订票时直接输入。</p>
+  <p class="lead">提前 30 分钟到站。</p>
   <div class="station-grid">
     <div class="station"><b>匹兹堡联合车站 · PGH</b><span>Pittsburgh Union Station, 1100 Liberty Ave, Pittsburgh, PA</span><br><a href="https://www.google.com/maps/search/?api=1&query=Pittsburgh+Union+Station+1100+Liberty+Ave+Pittsburgh+PA" target="_blank" rel="noopener">在地图中打开 →</a></div>
     <div class="station"><b>纽约宾州车站 · NYP</b><span>New York Penn Station (Moynihan Train Hall), 421 8th Ave, New York, NY</span><br><a href="https://www.google.com/maps/search/?api=1&query=Moynihan+Train+Hall+421+8th+Ave+New+York+NY" target="_blank" rel="noopener">在地图中打开 →</a></div>
@@ -738,17 +690,16 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
 <!-- TIPS -->
 <section id="tips">
   <h2>实用提醒</h2>
-  <div class="stack">
-    <div class="note"><b>车票进度：</b>12/15 机票、12/20 大巴、12/22 / 12/26 / 12/27 三段火车都已经买好了，12/30 返程已改夜班大巴。Amtrak 三段都是 Value 票，<b>不能改、不能退</b>，行程别再变动；出发当天提前到站，凭订单乘车。</div>
-    <div class="note"><b>早班车预警：</b>12/22 要 7:10 发车、12/26 要 7:00、12/27 要 6:46——三天都是早起日，尤其 12/27，前一晚住得离费城 30 街车站近一点、早点睡。</div>
-    <div class="note"><b>12/29 晚没有酒店：</b>DC 只住 12/27–28 两晚（诺曼底酒店），29 日退房后白天照常玩，晚上直接去联合车站坐 <b>12/30 凌晨 1:50</b> 的夜班大巴回哥伦布（14:50 到）。行李随身，提前到站等候；深夜 <b>23:00 后走 H Street 入口</b>进站。原来的 7:00 美航 AA4393 航班和租车方案都不再采用。</div>
-    <div class="note"><b>出发前再确认两件事：</b>① 9/11 博物馆圣诞周的开放时间还没核实到，12/24 去之前先查官网；② 联邦拨款目前只批到 12 月 11 日，如果到期没续上，史密森尼博物馆（DC 那几家免费馆）可能闭馆，12/27 出发前看一眼新闻。</div>
-    <div class="note"><b>这一页会跟着你变：</b>酒店定哪家、票买了哪段、想加什么景点，直接跟我说，我就改这一页——出发前看它定攻略，路上看它赶车、找站、找酒店。</div>
+  <div class="card" style="font-size:14px">
+    <p style="margin:0 0 6px">· Amtrak 均为 Value 票，不能改退。</p>
+    <p style="margin:0 0 6px">· 早班车：12/22 7:10、12/26 7:00、12/27 6:46，前一晚早睡。</p>
+    <p style="margin:0 0 6px">· 12/29 晚无酒店，23:00 后走 H Street 入口进联合车站。</p>
+    <p style="margin:0">· 出发前查：9/11 博物馆圣诞周开放时间；史密森尼博物馆是否受拨款影响闭馆。</p>
   </div>
 </section>
 
 <footer>
-  购票确认：2026 年 11 月 29 日更新（交通已订，12/30 返程改夜班大巴，车票钱两人已 A 好——晓斐 Zelle 转 $125 结清；四城酒店全部已订：匹兹堡 Hotel Indigo、纽约山姆民宿、费城 Club Quarters、DC 诺曼底酒店，State Plaza 已取消）· 行程：哥伦布 → 匹兹堡 → 纽约 → 费城 → 华盛顿 DC → 哥伦布 · 2 人同行
+  2026 年 11 月 29 日更新 · 哥伦布 → 匹兹堡 → 纽约 → 费城 → 华盛顿 DC → 哥伦布 · 2 人同行
 </footer>
 </div>
 
