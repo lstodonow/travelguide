@@ -262,7 +262,7 @@ var ENC = {"kdf":"PBKDF2-SHA256","iter":1000000,"cipher":"AES-256-GCM","salt":"m
       on();
       var overlays=cfg.lines.map(function(L,i){
         var coords=L.idxs.map(function(j){ return [cfg.places[j].lng,cfg.places[j].lat]; });
-        return buildOverlay(cfg.el+"-r"+i,coords,{"line-color":L.color,"line-width":3,"line-dasharray":[2,2],"line-opacity":0.95});
+        return buildOverlay({id: cfg.el+"-r"+i, coords: coords, paint: {"line-color":L.color,"line-width":3,"line-dasharray":[2,2],"line-opacity":0.95}});
       });
       var handle=MapHelpers.mountMap(el,{
         places:cfg.places, baseStyle:"light", overlays:overlays,
